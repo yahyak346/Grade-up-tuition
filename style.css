@@ -1,0 +1,152 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: white;
+  color: #0077b6;
+  line-height: 1.6;
+}
+
+header {
+  padding: 12px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  border-bottom: 1px solid #e6eef8;
+}
+
+.logo img {
+  height: 55px;
+  width: auto;
+}
+
+nav {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  text-decoration: none;
+  color: #0077b6;
+  background: #cad0f8;
+  padding: 10px 16px;
+  border-radius: 25px;
+  font-weight: bold;
+}
+
+.nav-btn:hover {
+  background: #0077b6;
+  color: white;
+}
+
+.page {
+  padding: 70px 8%;
+}
+
+.page h1 {
+  font-size: 50px;
+  margin-bottom: 20px;
+}
+
+.page-intro {
+  font-size: 20px;
+  color: #4a6072;
+  max-width: 950px;
+  margin-bottom: 35px;
+}
+
+.hero-image {
+  width: 100%;
+  max-width: 900px;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 24px;
+  border: 2px solid #cad0f8;
+  margin: 25px 0 35px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.card {
+  background: white;
+  border: 2px solid #cad0f8;
+  border-radius: 20px;
+  padding: 30px;
+}
+
+.card h3 {
+  color: #0077b6;
+  margin-bottom: 12px;
+  font-size: 24px;
+}
+
+.card p {
+  color: #4a6072;
+  font-size: 17px;
+}
+
+.subject-pills {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 25px 0 30px;
+}
+
+.subject-pill {
+  border: 2px solid #cad0f8;
+  border-radius: 28px;
+  padding: 13px 22px;
+  color: #0077b6;
+  font-weight: bold;
+  background: white;
+}
+
+.subject-list {
+  margin-top: 12px;
+  padding-left: 20px;
+  color: #4a6072;
+}
+
+.subject-list li {
+  margin-bottom: 8px;
+}
+
+.review img,
+.tutor img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+  border: 4px solid #cad0f8;
+}
+
+.faq {
+  background: white;
+  border: 2px solid #cad0f8;
+  padding: 25px;
+  border-radius: 18px;
+  margin-bottom: 18px;
+}
+
+.btn {
+  display: inline-block;
+  background: #0077b6;
+  color: white;
+  padding: 14px 26px;
+  text-decoration: none;
+  border-radius: 12px;
+  font-weight: bold;
+  margin-top: 15px;
+}

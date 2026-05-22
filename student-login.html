@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Portal - Grade Up Academy</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #ffffff;
+      color: #0077b6;
+      padding: 40px;
+    }
+
+    .box {
+      max-width: 800px;
+      margin: auto;
+      padding: 30px;
+      border: 2px solid #cad0f8;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 16px;
+      border: 1px solid #cad0f8;
+      border-radius: 10px;
+      box-sizing: border-box;
+    }
+
+    button {
+      background: #0077b6;
+      color: white;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .card {
+      border: 1px solid #cad0f8;
+      padding: 20px;
+      border-radius: 15px;
+      margin-top: 20px;
+    }
+
+    a {
+      color: #0077b6;
+      font-weight: bold;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+      background: #e0f0ff;
+      color: #0077b6;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box" id="loginBox">
+    <h1>Student Portal</h1>
+    <input id="username" placeholder="Username">
+    <input id="password" type="password" placeholder="Password">
+    <button onclick="studentLogin()">Login</button>
+  </div>
+
+  <div class="box hidden" id="dashboard">
+    <h1 id="welcome"></h1>
+
+    <h2>My Lessons</h2>
+    <div id="lessons"></div>
+
+    <h2>My Homework</h2>
+    <div id="homework"></div>
+
+    <h2>My Progress</h2>
+    <div id="progress"></div>
+  </div>
+
+  <script>
+    function studentLogin() {
+      const students = JSON.parse(localStorage.getItem("students")) || [];
+
+      // FIX 1: trim and lowercase the username so it always matches what admin saved
+      const username = document.getElementById("username").value.trim().toLowerCase();
+      const password = document.getElementById("password").value.trim();
+
+      const student = students.find(s =>
+        s.studentUsername === username && s.studentPassword === password
+      );
+
+      if (!student) {
+        alert("Wrong username or password");
+        return;
+      }
+
+      document.getElementById("loginBox").classList.add("hidden");
+      document.getElementById("dashboard").classList.remove("hidden");
+
+      document.getElementById("welcome").innerText = "Welcome, " + student.name;
+
+      // Lessons (unchanged - admin saves { title, recording })
+      document.getElementById("lessons").innerHTML = student.lessons.length === 0
+        ? "<p>No lessons yet.</p>"
+        : student.lessons.map(lesson => `
+          <div class="card">
+            <h3>${lesson.title}</h3>
+            <p><a href="${lesson.recording}" target="_blank">Watch Recording</a></p>
+          </div>
+        `).join("");
+
+      // FIX 2: Admin saves homework as { task, dueDate, status } — use .task and .dueDate
+      document.getElementById("homework").innerHTML = student.homework.length === 0
+        ? "<p>No homework set yet.</p>"
+        : student.homework.map(item => `
+          <div class="card">
+            <p><strong>Task:</strong> ${item.task}</p>
+            <p><strong>Due:</strong> ${item.dueDate}</p>
+            <span class="status-badge">${item.status}</span>
+          </div>
+        `).join("");
+
+      // FIX 3: Admin saves progress as { note, date } — use .note and .date
+      document.getElementById("progress").innerHTML = student.progress.length === 0
+        ? "<p>No progress notes yet.</p>"
+        : student.progress.map(entry => `
+          <div class="card">
+            <p>${entry.note}</p>
+            <p style="font-size: 13px; color: #888;">${entry.date}</p>
+          </div>
+        `).join("");
+    }
+  </script>
+
+</body>
+</html>

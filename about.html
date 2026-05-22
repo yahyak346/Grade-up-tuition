@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - Grade Up Academy</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+
+    .about-hero {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      border-radius: 24px;
+      margin: 30px 0 50px;
+      border: 2px solid #cad0f8;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .about-card {
+      background: white;
+      border: 2px solid #cad0f8;
+      border-radius: 24px;
+      padding: 35px;
+      transition: 0.3s;
+    }
+
+    .about-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    }
+
+    .about-card h2 {
+      color: #0077b6;
+      margin-bottom: 18px;
+      font-size: 30px;
+    }
+
+    .about-card p {
+      color: #4a6072;
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .stats-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 50px;
+    }
+
+    .stat-box {
+      background: linear-gradient(to right, #0077b6, #00a6fb);
+      color: white;
+      padding: 35px;
+      border-radius: 22px;
+      text-align: center;
+    }
+
+    .stat-box h3 {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    .stat-box p {
+      font-size: 18px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">
+    <img src="gradeup-logo.png">
+  </div>
+
+  <nav>
+    <a href="index.html" class="nav-btn">Home</a>
+    <a href="subjects.html" class="nav-btn">Subjects</a>
+    <a href="results.html" class="nav-btn">Results</a>
+    <a href="reviews.html" class="nav-btn">Reviews</a>
+    <a href="tutors.html" class="nav-btn">Tutors</a>
+    <a href="pricing.html" class="nav-btn">Pricing</a>
+    <a href="contact.html" class="nav-btn">Contact</a>
+  </nav>
+
+</header>
+
+<section class="page">
+
+  <h1>About Grade Up Academy</h1>
+
+  <p class="page-intro">
+    Grade Up Academy supports students from Nursery to A Level with structured lessons, homework guidance, recorded lessons, and progress tracking. Our aim is to help every student build confidence, improve understanding, and achieve stronger academic results.
+  </p>
+
+  <img
+    class="about-hero"
+    src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=80"
+  >
+
+  <div class="about-grid">
+
+    <div class="about-card">
+
+      <h2>Our Mission</h2>
+
+      <p>
+        We believe every student deserves high quality support and clear teaching. Our lessons are designed to help students feel confident, organised, and fully prepared for school and exams.
+      </p>
+
+    </div>
+
+    <div class="about-card">
+
+      <h2>How We Teach</h2>
+
+      <p>
+        Our teaching focuses on understanding topics properly rather than memorising information. We use structured lessons, homework support, revision planning, and exam practice to help students make steady progress.
+      </p>
+
+    </div>
+
+    <div class="about-card">
+
+      <h2>Parent Support</h2>
+
+      <p>
+        Parents receive updates on homework, lesson recordings, attendance, and student progress. Our learning portal helps families stay informed and involved throughout the learning journey.
+      </p>
+
+    </div>
+
+    <div class="about-card">
+
+      <h2>Learning Environment</h2>
+
+      <p>
+        We aim to create calm, supportive, and engaging lessons where students feel comfortable asking questions, learning from mistakes, and growing in confidence.
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="stats-section">
+
+    <div class="stat-box">
+      <h3>Nursery</h3>
+      <p>to A Level Support</p>
+    </div>
+
+    <div class="stat-box">
+      <h3>All</h3>
+      <p>GCSE & IGCSE Subjects</p>
+    </div>
+
+    <div class="stat-box">
+      <h3>Online</h3>
+      <p>and In Person Lessons</p>
+    </div>
+
+    <div class="stat-box">
+      <h3>Parent</h3>
+      <p>Progress Tracking</p>
+    </div>
+
+  </div>
+
+</section>
+
+</body>
+</html>

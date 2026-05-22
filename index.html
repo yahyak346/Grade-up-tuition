@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade Up Academy</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: white;
+      color: #0077b6;
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 15px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      border-bottom: 1px solid #e6eef8;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo img {
+      height: 95px;
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-btn {
+      text-decoration: none;
+      color: #0077b6;
+      background: #cad0f8;
+      padding: 10px 16px;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover {
+      background: #0077b6;
+      color: white;
+    }
+
+    .portal-menu {
+      position: relative;
+    }
+
+    .portal-dropdown {
+      position: absolute;
+      top: 45px;
+      right: 0;
+      background: white;
+      border: 2px solid #cad0f8;
+      border-radius: 15px;
+      width: 230px;
+      padding: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+
+    .portal-menu:hover .portal-dropdown {
+      display: flex;
+    }
+
+    .portal-dropdown a {
+      text-decoration: none;
+      color: #0077b6;
+      background: #f5f7ff;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+
+    .hero {
+      min-height: 85vh;
+      padding: 90px 8%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: linear-gradient(to right, white 55%, #cad0f8 100%);
+    }
+
+    .hero h1 {
+      font-size: 64px;
+      line-height: 1.1;
+      max-width: 900px;
+      margin-bottom: 25px;
+    }
+
+    .hero p {
+      font-size: 22px;
+      max-width: 720px;
+      margin-bottom: 30px;
+      color: #4a6072;
+    }
+
+    .trust-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .trust-bar span {
+      background: white;
+      border: 2px solid #cad0f8;
+      padding: 10px 16px;
+      border-radius: 25px;
+      font-weight: bold;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 16px 32px;
+      background: #0077b6;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 16px;
+    }
+
+    .whatsapp-btn {
+      padding: 16px 32px;
+      background: #25D366;
+      color: white;
+      border-radius: 12px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    footer {
+      background: #0077b6;
+      color: white;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .floating-whatsapp {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #25D366;
+      color: white;
+      padding: 15px 22px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: bold;
+      z-index: 3000;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      opacity: 0;
+      visibility: hidden;
+      z-index: 1500;
+    }
+
+    .overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .side-panel {
+      position: fixed;
+      top: 0;
+      right: -560px;
+      width: 560px;
+      max-width: 95%;
+      height: 100vh;
+      background: white;
+      z-index: 2000;
+      padding: 40px;
+      overflow-y: auto;
+      transition: 0.4s;
+    }
+
+    .side-panel.active {
+      right: 0;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 50%;
+      background: #cad0f8;
+      color: #0077b6;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    .enquiry-form label {
+      display: block;
+      margin-top: 16px;
+      margin-bottom: 7px;
+      color: #003566;
+      font-weight: bold;
+    }
+
+    .enquiry-form input,
+    .enquiry-form select,
+    .enquiry-form textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #cad0f8;
+      border-radius: 10px;
+      font-size: 15px;
+    }
+
+    .enquiry-form textarea {
+      min-height: 120px;
+    }
+
+    .enquiry-form button {
+      width: 100%;
+      margin-top: 25px;
+      padding: 16px;
+      background: #0077b6;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    @media(max-width:768px) {
+      header {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .hero h1 {
+        font-size: 40px;
+      }
+
+      .hero p {
+        font-size: 18px;
+      }
+
+      .logo img {
+        height: 70px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <img src="gradeup-logo.png" alt="Grade Up Academy Logo">
+  </div>
+
+  <nav>
+    <a href="about.html" class="nav-btn">About</a>
+    <a href="subjects.html" class="nav-btn">Subjects</a>
+    <a href="results.html" class="nav-btn">Results</a>
+    <a href="reviews.html" class="nav-btn">Reviews</a>
+    <a href="tutors.html" class="nav-btn">Tutors</a>
+    <a href="resources.html" class="nav-btn">Resources</a>
+    <a href="pricing.html" class="nav-btn">Pricing</a>
+    <a href="faq.html" class="nav-btn">FAQ</a>
+
+    <div class="portal-menu">
+      <button class="nav-btn">Learning Portal ▾</button>
+
+      <div class="portal-dropdown">
+        <a href="student-login.html">Student Portal</a>
+        <a href="parent-login.html">Parent Portal</a>
+        <a href="admin-login.html">Admin Portal</a>
+      </div>
+    </div>
+
+    <a href="contact.html" class="nav-btn">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Helping Students Build Confidence, Improve Grades & Achieve Success</h1>
+
+  <p>
+    Grade Up Academy supports students from Nursery to A Level with structured lessons, homework tracking, recorded lessons, and progress monitoring.
+  </p>
+
+  <div class="trust-bar">
+    <span>Nursery to A Level</span>
+    <span>GCSE & IGCSE</span>
+    <span>Parent Updates</span>
+    <span>Homework Tracking</span>
+    <span>Recorded Lessons</span>
+  </div>
+
+  <div class="hero-buttons">
+    <button class="btn" onclick="openEnquiry()">Book a Free Consultation</button>
+    <a href="https://wa.me/447856208220" target="_blank" class="whatsapp-btn">WhatsApp Us</a>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 Grade Up Academy. All rights reserved.</p>
+</footer>
+
+<a href="https://wa.me/447856208220" target="_blank" class="floating-whatsapp">WhatsApp</a>
+
+<div class="overlay" id="overlay" onclick="closeEnquiry()"></div>
+
+<div class="side-panel" id="sidePanel">
+  <button class="close-btn" onclick="closeEnquiry()">×</button>
+
+  <h2>Tuition Enquiry</h2>
+  <p>Please complete the form and we will contact you shortly.</p>
+
+  <form class="enquiry-form" action="https://formsubmit.co/gradeup.academy3@gmail.com" method="POST">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_subject" value="New Grade Up Academy Tuition Enquiry">
+    <input type="hidden" name="_autoresponse" value="Thank you for contacting Grade Up Academy. We have received your tuition enquiry and a member of our team will contact you shortly.">
+
+    <label>Student Full Name</label>
+    <input type="text" name="Student Name" required>
+
+    <label>Student Age</label>
+    <input type="number" name="Student Age" required>
+
+    <label>Parent Full Name</label>
+    <input type="text" name="Parent Name" required>
+
+    <label>Parent Email</label>
+    <input type="email" name="_replyto" required>
+
+    <label>Phone Number</label>
+    <input type="tel" name="Phone Number" required>
+
+    <label>School Year</label>
+    <select name="School Year" required>
+      <option value="">Select school year</option>
+      <option>Nursery</option>
+      <option>Reception</option>
+      <option>Year 1</option>
+      <option>Year 2</option>
+      <option>Year 3</option>
+      <option>Year 4</option>
+      <option>Year 5</option>
+      <option>Year 6</option>
+      <option>Year 7</option>
+      <option>Year 8</option>
+      <option>Year 9</option>
+      <option>Year 10</option>
+      <option>Year 11</option>
+      <option>Year 12</option>
+      <option>Year 13</option>
+    </select>
+
+    <label>Subjects Needed</label>
+    <textarea name="Subjects Needed" required></textarea>
+
+    <button type="submit">Submit Enquiry</button>
+  </form>
+</div>
+
+<script>
+  function openEnquiry() {
+    document.getElementById("sidePanel").classList.add("active");
+    document.getElementById("overlay").classList.add("active");
+  }
+
+  function closeEnquiry() {
+    document.getElementById("sidePanel").classList.remove("active");
+    document.getElementById("overlay").classList.remove("active");
+  }
+</script>
+
+</body>
+</html>
